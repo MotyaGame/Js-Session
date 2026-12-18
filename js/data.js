@@ -17,3 +17,16 @@ export function normalizeProduct(item) {
     thumbnail: typeof item?.thumbnail === "string" && item.thumbnail.trim() ? item.thumbnail : PLACEHOLDER_IMG
   };
 }
+
+export function normalizeCategories(rawList) {
+  return rawList.map((entry) => {
+    if (typeof entry === "string") return { slug: entry, name: entry };
+    const slug = String(entry?.slug ?? entry?.name ?? "").trim();
+    const name = String(entry?.name ?? entry?.slug ?? "").trim();
+    return slug ? { slug, name: name || slug } : null;
+  }).filter(Boolean);
+}
+
+export function filterProducts(items, categorySlug) {
+  return categorySlug ? items.filter((item) => item.category === categorySlug) : items;
+}

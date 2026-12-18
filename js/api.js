@@ -18,3 +18,18 @@ export async function fetchProducts(limit = 30) {
 export async function fetchProductById(id) {
   return request(`/products/${encodeURIComponent(id)}`);
 }
+
+export async function searchProducts(query, limit = 30) {
+  const data = await request(`/products/search?q=${encodeURIComponent(query)}&limit=${limit}`);
+  return Array.isArray(data.products) ? data.products : [];
+}
+
+export async function fetchCategories() {
+  const data = await request("/products/categories");
+  return Array.isArray(data) ? data : [];
+}
+
+export async function fetchProductsByCategory(slug, limit = 30) {
+  const data = await request(`/products/category/${encodeURIComponent(slug)}?limit=${limit}`);
+  return Array.isArray(data.products) ? data.products : [];
+}

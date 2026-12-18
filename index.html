@@ -10,9 +10,20 @@
   <header class="header">
     <div class="container header__inner">
       <button type="button" class="logo" data-nav="catalog">Магазин</button>
+      <nav class="nav">
+        <button type="button" class="btn btn--ghost" data-nav="catalog">Каталог</button>
+        <button type="button" class="btn btn--ghost" data-nav="favorites">
+          Избранное <span class="badge" id="fav-count">0</span>
+        </button>
+      </nav>
     </div>
   </header>
   <main class="container main">
+    <section id="controls" class="controls">
+      <input type="search" id="search-input" class="input" placeholder="Поиск товаров..." autocomplete="off" />
+      <select id="category-select" class="select"><option value="">Все категории</option></select>
+      <span id="results-count" class="results-count"></span>
+    </section>
     <div id="status-box" class="status-box" hidden></div>
     <section id="view-container"></section>
   </main>
