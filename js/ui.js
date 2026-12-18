@@ -34,6 +34,67 @@ export function renderCategories(categories, selectedSlug) {
   )].join("");
 }
 
+export function renderAuthBox(user) {
+  const box = document.getElementById("auth-box");
+  if (!user) {
+    box.innerHTML = '<button type="button" class="btn btn--primary" data-nav="login">Войти</button>';
+    return;
+  }
+  const fullName = `${user.firstName || ""} ${user.lastName || ""}`.trim() || user.username || "Пользователь";
+  box.innerHTML = `
+    <span class="user-chip">
+      ${user.image ? `<img src="${escapeHtml(user.image)}" alt="${escapeHtml(fullName)}" />` : ""}
+      <span>${escapeHtml(fullName)}</span>
+    </span>
+    <button type="button" class="btn" id="logout-btn">Выйти</button>
+  `;
+}
+
+export function renderLoginView(notice = "", errorText = "", username = "") {
+  document.getElementById("view-container").innerHTML = `
+    <form class="form-card" id="login-form" novalidate>
+      <h2>Вход</h2>
+      ${notice ? `<div class="status-box">${escapeHtml(notice)}</div>` : ""}
+      <div class="form-group">
+        <label for="login-username">Логин</label>
+        <input id="login-username" name="username" class="input" type="text" value="${escapeHtml(username)}" />
+      </div>
+      <div class="form-group">
+        <label for="login-password">Пароль</label>
+        <input id="login-password" name="password" class="input" type="password" />
+      </div>
+      <div class="form-error">${escapeHtml(errorText)}</div>
+      <button type="submit" class="btn btn--primary" id="login-submit">Войти</button>
+    </form>
+  `;
+}
+
+export function renderCreateView(errors = {}, values = {}, isSubmitting = false) {
+  document.getElementById("view-container").innerHTML = `
+    <form class="form-card" id="create-form" novalidate>
+      <h2>Новый товар</h2>
+      <div class="form-group">
+        <label for="create-title">Название (3–60 символов)</label>
+        <input id="create-title" name="title" class="input" type="text" value="${escapeHtml(values.title || "")}" />
+        <div class="form-error">${escapeHtml(errors.title || "")}</div>
+      </div>
+      <div class="form-group">
+        <label for="create-price">Цена (больше 0)</label>
+        <input id="create-price" name="price" class="input" type="number" step="0.01" value="${escapeHtml(values.price || "")}" />
+        <div class="form-error">${escapeHtml(errors.price || "")}</div>
+      </div>
+      <div class="form-group">
+        <label for="create-description">Описание (от 20 символов)</label>
+        <textarea id="create-description" name="description" class="textarea" rows="4">${escapeHtml(values.description || "")}</textarea>
+        <div class="form-error">${escapeHtml(errors.description || "")}</div>
+      </div>
+      <button type="submit" class="btn btn--primary" id="create-submit" ${isSubmitting ? "disabled" : ""}>
+        ${isSubmitting ? "Сохранение..." : "Добавить товар"}
+      </button>
+    </form>
+  `;
+}
+
 export function renderProductsGrid(products, favoritesSet, emptyText) {
   const container = document.getElementById("view-container");
   if (!products.length) {
